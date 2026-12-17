@@ -4,6 +4,9 @@ import Base from "../layouts/Base.astro";
 const repo = "https://github.com/abhi-wan-kenobi/notare";
 const releases = `${repo}/releases/latest`;
 const version = "0.8.0";
+const liteVersion = "0.1.1";
+const liteTag = `lite-v${liteVersion}`;
+const liteInstaller = `${repo}/releases/download/${liteTag}/Notare-Lite_${liteVersion}_aarch64.dmg`;
 const tour = [
   { image: "meeting-summary", label: "01 / During & after", title: "Start with your notes.", text: "Write while you listen. Use the transcript to enhance your rough notes, review decisions, and jump through the recording by chapter.", alt: "Meeting summary showing written notes, chapters, and a decision" },
   { image: "series", label: "02 / Next time", title: "Pick up where you left off.", text: "Open a recurring meeting’s series to see carried-over actions, what changed since last time, and the previous meetings. Prepare the next one with that context in your notes.", alt: "Q4 Launch Sync series with carried-over actions and a meeting timeline" },
@@ -29,7 +32,7 @@ const gallery = [
       <p class="sub">Type anywhere with local dictation. Record the conversation, write what matters, and turn it into notes, decisions, and next steps, saved as plain Markdown.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#download">Download Notare <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="#tour">Take a look <span aria-hidden="true">↘</span></a>
+        <a class="text-link" href="#lite">Just dictation? Try Notare Lite <span aria-hidden="true">↓</span></a>
       </div>
       <p class="meta-line">macOS · Windows · Linux <span aria-hidden="true">/</span> Free & open source <span aria-hidden="true">/</span> No account or subscription</p>
       <figure class="hero-product">
@@ -46,6 +49,26 @@ const gallery = [
       <p><strong>No meeting bot.</strong> Capture system audio and your microphone on your computer.</p>
       <p><strong>Local by default.</strong> Audio leaves your machine only when you choose a remote provider.</p>
       <p><strong>Keep your files.</strong> Save notes as Markdown in a folder you choose, including an Obsidian vault.</p>
+    </div>
+  </section>
+
+  <section class="band" id="lite" aria-labelledby="lite-title">
+    <div class="wrap lite-grid">
+      <div>
+        <p class="kicker">Notare Lite · Apple Silicon · macOS 14+</p>
+        <h2 class="section-title" id="lite-title">Just talk. Keep your cursor where it is.</h2>
+        <p class="section-lede">Notare Lite is a separate, free menu bar app. No meeting library or calendar. Download NVIDIA Parakeet once and dictate offline.</p>
+        <p class="section-lede">Press <kbd>Control</kbd> <kbd>Option</kbd> <kbd>D</kbd> to start. Follow your words on the orb and press again to paste or copy. Teach Lite names and spellings by approving corrections.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={liteInstaller}>Download Lite for Mac <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href={`${repo}/releases/tag/${liteTag}`}>Version {liteVersion} · SHA-256</a>
+        </div>
+      </div>
+      <figure class="lite-preview">
+        <img src="/assets/notare-lite.png" width="92" height="92" loading="lazy" alt="" />
+        <img class="lite-orb" src="/assets/screenshots/lite-orb.png" loading="lazy" alt="Notare Lite’s floating microphone with a waveform, live words and a stop button" />
+        <figcaption>Live preview while speaking. The final text arrives when you stop.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -126,7 +149,8 @@ const gallery = [
   <section class="band" id="download" aria-labelledby="download-title">
     <div class="wrap">
       <p class="kicker">Get started</p>
-      <h2 class="section-title" id="download-title">Try it for a meeting, or just for typing.</h2>
+      <h2 class="section-title" id="download-title">Get the full Notare app.</h2>
+      <p class="section-lede">Only need dictation on an Apple Silicon Mac? <a href="#lite">Download Notare Lite instead.</a></p>
       <p class="section-lede">Stable release {version} adds speaker suggestions, one Settings sidebar and faster search. Choose your platform on GitHub Releases.</p>
       <div class="downloads">
         <article><h3>macOS</h3><p class="format">Apple Silicon · .dmg</p><p>Developer ID signed and notarized by Apple. Intel Macs need a source build.</p><a class="btn btn-primary" href={releases}>Get the macOS installer <span aria-hidden="true">↗</span></a></article>
@@ -142,7 +166,7 @@ const gallery = [
       <div><p class="kicker">Before you start</p><h2 class="section-title" id="questions-title">A few practical answers.</h2></div>
       <div class="faq-list">
         <details><summary>Does anything leave my computer?</summary><p>You can transcribe locally and use local AI models. When you configure a remote speech server, AI provider, calendar, or email integration, Notare sends the data needed for that feature to that service. Notare has no telemetry. <a href="/privacy">Read the privacy policy.</a></p></details>
-        <details><summary>Can I use Notare only for dictation?</summary><p>Yes. Setup asks how you will use Notare. Dictation only asks for the microphone, plus Accessibility on a Mac, then starts in the tray with just the orb; opening the window shows a single dictation page. Calendar and meeting prompts stay off, and any meetings and notes you already have are kept but hidden. You can switch back from Settings → Dictation, the dictation page, or the tray menu.</p></details>
+        <details><summary>How is Lite different from dictation-only mode?</summary><p><a href="#lite">Lite</a> is a separate Mac download. Allow microphone access to dictate. Pasting at the cursor also needs Accessibility; copy-only mode does not. You can keep both apps installed. The full app includes a reversible dictation-only mode on all three platforms. Switch back from Settings → Dictation to see your existing meetings and notes.</p></details>
         <details><summary>Do I need an account or API key?</summary><p>You do not need a Notare account. Local transcription needs a downloaded speech model. AI summaries and chat need a configured AI backend, which can be local or remote. Calendar and email connections need sign-in to those services.</p></details>
         <details><summary>Can I keep my Obsidian vault?</summary><p>Yes. Choose your vault, or another folder, for Markdown notes. Notare keeps its app state locally; you can open the Markdown files in other editors.</p></details>
         <details><summary>What should I know about Google sign-in?</summary><p>The bundled Google OAuth app is not yet verified by Google, so you may see an unverified-app warning. <a href={`${repo}/blob/main/docs/GOOGLE-CALENDAR.md`}>Read the calendar setup guide</a> before connecting.</p></details>
