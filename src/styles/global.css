@@ -59,8 +59,12 @@ nav.main a:hover { text-decoration: underline; }
 .lite-preview { display: grid; justify-items: center; gap: 28px; background: var(--surface); border-radius: 18px; padding: 56px 24px; }
 .lite-orb { width: min(100%, 410px); height: auto; filter: drop-shadow(0 10px 12px #24211d1a); }
 .lite-preview figcaption { color: var(--text-muted); font-size: 13px; text-align: center; max-width: 290px; }
+.lite-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 50px; }
+.lite-tools article { border-top: 1px solid var(--border); padding-top: 26px; }
+.lite-tools h3 { font: 400 28px/1.16 Georgia, serif; letter-spacing: -.025em; }
+.lite-tools p:not(.kicker) { color: var(--text-muted); margin-top: 12px; font-size: 14px; }
 @media (max-width: 850px) {
-  .lite-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .lite-grid, .lite-tools { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .lite-preview { padding: 32px 16px; }
 }
 .product-tour { margin-top: 45px; }
