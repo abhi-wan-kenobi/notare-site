@@ -17,7 +17,7 @@ import Base from "../layouts/Base.astro";
       </p>
 
       <div class="prose">
-        <p class="updated">Last updated: 16 December 2026</p>
+        <p class="updated">Last updated: 17 December 2026</p>
 
         <h2 id="overview">1. Overview</h2>
         <p>
@@ -59,6 +59,21 @@ import Base from "../layouts/Base.astro";
           Notare keeps recent audio in memory and may retry once with the same
           local model. A retry may briefly write a temporary audio file on your
           device.
+        </p>
+
+        <h3 id="lite">Notare Lite for Mac</h3>
+        <p>
+          Lite downloads NVIDIA Parakeet from Hugging Face and runs it on your Mac.
+          It keeps pending audio in memory for transcription and retry, not in a
+          recording library. The last text stays available until replaced, cleared
+          or you quit. Clipboard managers and other devices using Universal Clipboard
+          may keep copies of text you copy or paste.
+        </p>
+        <p>
+          Pasting uses macOS Accessibility. If you also opt into correction suggestions,
+          Lite checks the inserted text in the same field for edits for up to 12 seconds.
+          It does not record keystrokes. Only replacements you approve are saved in
+          local preferences. You can review or remove them in Lite Settings.
         </p>
 
         <h2 id="voice-profiles">5. Voice profiles (optional)</h2>
