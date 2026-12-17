@@ -17,7 +17,7 @@ import Base from "../layouts/Base.astro";
       </p>
 
       <div class="prose">
-        <p class="updated">Last updated: 17 December 2026</p>
+        <p class="updated">Last updated: 18 December 2026</p>
 
         <h2 id="overview">1. Overview</h2>
         <p>
@@ -68,6 +68,24 @@ import Base from "../layouts/Base.astro";
           recording library. The last text stays available until replaced, cleared
           or you quit. Clipboard managers and other devices using Universal Clipboard
           may keep copies of text you copy or paste.
+        </p>
+        <p>
+          Dictation History keeps up to 500 original and delivered texts in memory
+          for the current session by default. Choose Off to stop collecting history,
+          or 7 or 30 days to keep a local file in Application Support. Lite removes
+          expired entries when it loads or checks history. You can delete one entry
+          or clear the list. This does not erase the separate Last dictation field
+          or your system clipboard. History does not collect other clipboard items.
+        </p>
+        <p>
+          AI cleanup is off by default. Apple Intelligence runs on your Mac.
+          If you enable OpenRouter, Ollama Cloud or Amazon Bedrock, Lite sends
+          the finished text, including applied corrections, to that service for
+          each dictation. It does not send audio, clipboard contents or history.
+          Your selected service and its model providers may process or retain
+          text under their own policies. Lite stores API keys in macOS Keychain.
+          Turning cleanup off stops new requests; remove saved keys separately in
+          cleanup settings.
         </p>
         <p>
           Pasting uses macOS Accessibility. If you also opt into correction suggestions,
