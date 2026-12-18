@@ -63,7 +63,8 @@ import Base from "../layouts/Base.astro";
 
         <h3 id="lite">Notare Lite for Mac</h3>
         <p>
-          Lite downloads NVIDIA Parakeet from Hugging Face and runs it on your Mac.
+          Lite downloads your selected speech model, NVIDIA Parakeet or Whisper
+          Large v3 Turbo, from Hugging Face and runs it on your Mac.
           It keeps pending audio in memory for transcription and retry, not in a
           recording library. The last text stays available until replaced, cleared
           or you quit. Clipboard managers and other devices using Universal Clipboard
@@ -78,7 +79,14 @@ import Base from "../layouts/Base.astro";
           or your system clipboard. History does not collect other clipboard items.
         </p>
         <p>
-          AI cleanup is off by default. Apple Intelligence runs on your Mac.
+          AI cleanup is off by default. Automatic context chooses a formatting
+          style from the frontmost app’s identifier on your Mac. Lite does not
+          send the identifier, window titles or surrounding text to the model.
+          Apple Intelligence runs on your Mac. Ollama · This Mac sends text only
+          to the local Ollama service on 127.0.0.1:11434 after checking that it
+          reports an installed local chat model. Use an Ollama installation
+          you trust. If cleanup fails, Lite keeps the original wording instead
+          of switching to another service.
           If you enable OpenRouter, Ollama Cloud or Amazon Bedrock, Lite sends
           the finished text, including applied corrections, to that service for
           each dictation. It does not send audio, clipboard contents or history.
@@ -90,7 +98,8 @@ import Base from "../layouts/Base.astro";
         <p>
           Pasting uses macOS Accessibility. If you also opt into correction suggestions,
           Lite checks the inserted text in the same field for edits for up to 12 seconds.
-          It does not record keystrokes. Only replacements you approve are saved in
+          It does not record keystrokes. Lite counts repeated edits in memory
+          during this session. Only replacements you approve are saved in
           local preferences. You can review or remove them in Lite Settings.
         </p>
 
